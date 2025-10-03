@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://dyibvwmx0mggt"]
+
+[ext_resource type="Texture2D" uid="uid://bpi4r0b2npulq" path="res://game/assets/fishbowl/fishbowl-front.png" id="1_8brce"]
+[ext_resource type="PackedScene" uid="uid://bl7prmn57k14e" path="res://game/fish.tscn" id="2_h3wd5"]
+[ext_resource type="Texture2D" uid="uid://b31qtiqh3bhk5" path="res://game/assets/fishbowl/fishbowl-back.png" id="2_td8rc"]
+[ext_resource type="Script" uid="uid://ptojq077qd5b" path="res://game/food_container.gd" id="3_5jut2"]
+[ext_resource type="Texture2D" uid="uid://dgf3mxn0udvfo" path="res://game/assets/fishbowl/water-button-mask.png" id="4_j14m7"]
+[ext_resource type="Script" uid="uid://cx66ktr8l3a7y" path="res://game/water_button.gd" id="5_5jut2"]
+
+[node name="Fishbowl" type="Node2D"]
+
+[node name="fishbowl back" type="Sprite2D" parent="."]
+texture = ExtResource("2_td8rc")
+
+[node name="fish" parent="." instance=ExtResource("2_h3wd5")]
+
+[node name="food_container" type="Node2D" parent="."]
+script = ExtResource("3_5jut2")
+
+[node name="fishbowl front" type="Sprite2D" parent="."]
+texture = ExtResource("1_8brce")
+
+[node name="water button" type="TextureButton" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -521.0
+offset_top = -515.0
+offset_right = 587.0
+offset_bottom = 545.0
+texture_normal = ExtResource("4_j14m7")
+script = ExtResource("5_5jut2")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://bl7prmn57k14e"]
+
+[ext_resource type="Texture2D" uid="uid://cljiw157h6n6t" path="res://game/assets/fish/goldfish-ryukin-03.png" id="1_dkm7r"]
+[ext_resource type="Script" uid="uid://du5ehxt5d8ssf" path="res://game/fish.gd" id="1_wr5h3"]
+[ext_resource type="Script" uid="uid://dk7et70mhc01d" path="res://game/fish_sprite.gd" id="3_lcm4u"]
+[ext_resource type="Script" uid="uid://bke721wwawwnu" path="res://game/fish_area.gd" id="4_1vetx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtjov"]
+radius = 27.202942
+
+[node name="fish" type="CharacterBody2D"]
+script = ExtResource("1_wr5h3")
+
+[node name="fish_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_dkm7r")
+script = ExtResource("3_lcm4u")
+
+[node name="fish_area" type="Area2D" parent="."]
+script = ExtResource("4_1vetx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fish_area"]
+shape = SubResource("CircleShape2D_rtjov")
